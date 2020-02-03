@@ -1,0 +1,11 @@
+https://all-record.tistory.com/104
+
+1. Server.xml
+
+    <GlobalNamingResources>
+        <Resource auth="Container" description="User database that can be updated and saved" factory="org.apache.catalina.users.MemoryUserDatabaseFactory" name="UserDatabase" pathname="conf/tomcat-users.xml" type="org.apache.catalina.UserDatabase"/>
+
+        <Resource auth="Container" driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+                  maxActive="20" maxIdle="10" maxWait="-1" name="datasource_gms" username="user"  password="pass" type="javax.sql.DataSource"
+                  url="jdbc:sqlserver://xxxx:portnumber;DatabaseName=dbname" defaultAutoCommit="false"/>
+  </GlobalNamingResources>
