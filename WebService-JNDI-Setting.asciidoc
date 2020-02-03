@@ -12,3 +12,19 @@ https://all-record.tistory.com/104
 
 2. tomcat context.xml copy to resource/META-INT/ and add below
 <ResourceLink global="datasource_name" name="datasourcename" type="javax.sql.DataSource"/>
+
+3. sample page
+Connection conn = null;
+ResultSet rs = null;
+PreparedStatement pstmt = null;
+String str ="";
+ Context ctx = new InitialContext();
+Context envCtx = (Context)ctx.lookup("java:comp/env");
+DataSource ds = (DataSource)envCtx.lookup("datasource_gms");
+conn = ds.getConnection();
+pstmt = conn.prepareStatement("select getdate()");
+rs = pstmt.executeQuery();
+	while(rs.next()){
+	   str =	rs.getString(1);
+	}
+  System.out.println(str);
