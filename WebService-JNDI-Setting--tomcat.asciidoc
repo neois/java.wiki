@@ -1,3 +1,7 @@
+Tomcat -> JEUS 
+https://waspro.tistory.com/347
+Tomcat의 경우, $CATALINA_HOME/conf/server.xml의 <GlobalNameingResources>, <ResourceLink> 설정과 더불어, web application의 web.xml에 설정된 resource reference 설정을 이용한다.
+
 https://all-record.tistory.com/104
 
 1. Server.xml
@@ -9,6 +13,12 @@ https://all-record.tistory.com/104
                   maxActive="20" maxIdle="10" maxWait="-1" name="datasource_name" username="user"  password="pass" type="javax.sql.DataSource"
                   url="jdbc:sqlserver://xxxx:portnumber;DatabaseName=dbname" defaultAutoCommit="false"/>
   </GlobalNamingResources>
+
+ <Context docBase="lotteWebService" path="/" reloadable="true" source="org.eclipse.jst.jee.server:lotteWebService">
+      <Resource auth="Container" driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+      maxActive="20" maxIdle="10" maxWait="-1" name="datasource_gms" username="user"  password="pass" type="javax.sql.DataSource"
+       url="jdbc:sqlserver://ip:port;DatabaseName=dbname" defaultAutoCommit="false"/>
+  </Context>
 
 2. tomcat context.xml copy to resource/META-INT/ and add below
 <ResourceLink global="datasource_name" name="datasourcename" type="javax.sql.DataSource"/>
