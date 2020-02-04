@@ -28,3 +28,11 @@ rs = pstmt.executeQuery();
     str = rs.getString(1);
   }
   System.out.println(str);
+
+-- JEUS 인 경우 web.xml에 아래 추가
+ <resource-ref>
+   <description>Datasource Contents Server</description>
+   <res-ref-name>JNDI_name</res-ref-name>
+   <res-type>javax.sql.DataSource</res-type>
+   <res-auth>Container</res-auth>
+ </resource-ref>
